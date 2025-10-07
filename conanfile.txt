@@ -1,0 +1,14 @@
+[requires]
+spdlog/1.15.0
+cli11/2.4.2
+ftxui/5.0.0
+catch2/3.4.0
+
+[generators]
+CMakeDeps
+CMakeToolchain
+
+[options]
+catch2/*:shared=False
+spdlog/*:shared=False
+spdlog/*:external_fmt=True

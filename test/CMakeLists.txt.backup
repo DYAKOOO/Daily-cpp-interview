@@ -1,0 +1,32 @@
+
+# test/CMakeLists.txt - Fixed for Conan Catch2
+
+if(BUILD_TESTING)  # Changed from ENABLE_TESTING to BUILD_TESTING
+  # Find Catch2 from Conan
+  find_package(Catch2 REQUIRED)
+
+  # Main test executable (only tests.cpp)
+  add_executable(tests tests.cpp)
+  target_link_libraries(
+    tests 
+    PRIVATE 
+    diako_cpp::diako_cpp_warnings
+    diako_cpp::diako_cpp_options
+    diako_cpp::sample_library
+    Catch2::Catch2WithMain
+  )
+  add_test(NAME unit_tests COMMAND tests)
+
+  # Constexpr tests as separate executable (only constexpr_tests.cpp)
+  add_executable(constexpr_tests constexpr_tests.cpp)
+  target_link_libraries(
+    constexpr_tests 
+    PRIVATE 
+    diako_cpp::diako_cpp_warnings
+    diako_cpp::diako_cpp_options
+    diako_cpp::sample_library
+    Catch2::Catch2WithMain
+  )
+  add_test(NAME constexpr_unit_tests COMMAND constexpr_tests)
+
+endif()
